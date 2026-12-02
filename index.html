@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VividOS</title>
+<meta name="description" content="VividOS – Unix-artiges Hobby-Betriebssystem mit VividDesk, VivLand und .vapp-Apps. Editionen: RAW, VividOS, ENDOR.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EFEEE9; --strip:#E6E5DF; --ink:#141414; --ink2:#3A3A36; --muted:#55554F; --line:#D3D2CB;
+  --dark:#141414; --dark2:#1D1D1A; --dline:#3A3A36; --dtext:#C9C8C2; --dmuted:#A3A29C;
+  --accent:#FF5A1F;
+  --sans:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+code,pre,.mono{font-family:var(--mono)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.kicker{margin:0 0 16px;font:13px var(--mono);letter-spacing:.04em;color:var(--muted)}
+h1,h2,h3{margin:0;letter-spacing:-.02em}
+h2{font-size:42px;line-height:1.1;letter-spacing:-.03em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:14px 22px;border-radius:6px;font:500 16px var(--sans);cursor:pointer;border:1px solid transparent;transition:transform .12s ease,background-color .12s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,select:focus-visible,.x:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn-accent{background:var(--accent);color:var(--ink);font-weight:600}
+.btn-line{border-color:var(--ink);background:transparent;color:var(--ink)}
+.btn-dark{background:var(--ink);color:var(--bg);min-height:44px;padding:10px 18px}
+.nl:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* NAV */
+header{border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
+.logo span{width:28px;height:28px;border-radius:4px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:15px var(--mono)}
+.navlinks{display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-size:15px}
+.lang{position:relative;display:flex;align-items:center}
+.lang svg{position:absolute;left:10px;pointer-events:none}
+.lang select{appearance:none;-webkit-appearance:none;min-height:44px;padding:0 32px 0 32px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);font:15px var(--sans);cursor:pointer}
+.lang::after{content:"";position:absolute;right:12px;width:6px;height:6px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:translateY(-2px) rotate(45deg);pointer-events:none}
+
+/* HERO */
+.hero{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:88px;padding-bottom:72px}
+.hero>div{flex:1 1 460px;min-width:0}
+.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.02;letter-spacing:-.035em;font-weight:700;hyphens:auto}
+.lead{margin:28px 0 0;font-size:19px;color:var(--ink2);max-width:520px}
+.ctas{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
+.term{background:var(--dark);border-radius:8px;overflow:hidden;border:1px solid var(--dark)}
+.term-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#23231F;color:var(--dmuted);font:13px var(--mono)}
+.term-bar div{display:flex;gap:14px}
+.term pre{margin:0;padding:22px 22px 26px;font-size:13.5px;line-height:1.75;color:#E4E3DD;white-space:pre-wrap;overflow-x:auto}
+.dim{color:#8B8A84}.ok{color:var(--accent)}
+.cursor{background:#E4E3DD;color:var(--ink);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{background:transparent}}
+
+/* STRIP */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--strip)}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;padding-top:18px;padding-bottom:18px;font:13px var(--mono);color:var(--ink2)}
+.strip b{font-weight:500;color:var(--ink)}
+
+/* FEATURES */
+.sec{padding-top:96px;padding-bottom:96px}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px}
+.sec-head p{margin:0;color:var(--muted);max-width:420px}
+.feats{display:flex;flex-wrap:wrap;border-top:1px solid var(--ink)}
+.feat{flex:1 1 340px;padding:28px 28px 36px 0;border-bottom:1px solid var(--line)}
+.feat .n{margin:0 0 14px;font:13px var(--mono);color:var(--muted)}
+.feat h3{margin-bottom:10px;font-size:21px;letter-spacing:-.01em}
+.feat p{margin:0;color:var(--ink2)}
+.feat code{font-size:14px;word-break:break-all}
+
+/* AI */
+.ai{border-top:1px solid var(--line);background:var(--strip)}
+.ai .wrap{display:flex;flex-wrap:wrap;gap:56px}
+.ai .txt{flex:1 1 460px;min-width:0}
+.ai .txt p{margin:20px 0 0;color:var(--ink2);max-width:560px;font-size:17px}
+.ai .txt p:first-of-type{margin-top:24px}
+.who{flex:1 1 380px;min-width:0;align-self:flex-start;border:1px solid var(--ink);border-radius:8px;background:var(--bg)}
+.who h3{padding:18px 22px;font:500 13px var(--mono);letter-spacing:.04em;color:var(--muted);border-bottom:1px solid var(--line);text-transform:uppercase}
+.who dl{margin:0}
+.who div{display:flex;flex-wrap:wrap;gap:4px 16px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.who div:last-child{border-bottom:0}
+.who dt{flex:0 0 150px;font:500 14px var(--mono)}
+.who dd{margin:0;flex:1 1 200px;color:var(--ink2)}
+.who .ai-row dt::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--accent);border-radius:2px;vertical-align:1px}
+
+/* EDITIONS */
+.editions{background:var(--dark);color:var(--bg)}
+.editions .kicker,.editions .sub{color:var(--dmuted)}
+.editions .sub{margin:12px 0 48px;max-width:560px}
+.cards{display:flex;flex-wrap:wrap;gap:20px}
+.card{flex:1 1 320px;min-width:0;border:1px solid var(--dline);border-radius:8px;padding:32px;display:flex;flex-direction:column;gap:20px;transition:border-color .12s}
+.card:hover{border-color:var(--bg)}
+.card.rec{border-color:var(--accent);background:var(--dark2)}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card h3{font:500 26px var(--mono);letter-spacing:0}
+.tag{font:12px var(--mono);color:var(--dmuted)}
+.card.rec .tag{background:var(--accent);color:var(--ink);padding:3px 8px;border-radius:3px}
+.card p{margin:0;color:var(--dtext)}
+.card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px;color:var(--dtext);flex-grow:1}
+.card li::before{content:"— "}
+.card .btn{justify-content:space-between;width:100%;padding:14px 20px}
+.btn-ghost{border-color:var(--bg);background:transparent;color:var(--bg)}
+.btn-ghost:hover{background:#2A2A28}
+
+/* INSTALL */
+.install{display:flex;flex-wrap:wrap;gap:56px}
+.install>div{flex:1 1 340px;min-width:0}
+.install>div p{margin:16px 0 0;color:var(--muted);max-width:380px}
+.steps{flex:2 1 560px;min-width:0;margin:0;padding:0;list-style:none}
+.steps li{display:flex;gap:24px;padding:24px 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top-color:var(--ink)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps .n{width:28px;flex-shrink:0;padding-top:3px;font:14px var(--mono);color:var(--muted)}
+.steps li>div{min-width:0;flex-grow:1}
+.steps h3{margin-bottom:6px;font-size:19px;letter-spacing:-.01em}
+.steps p{margin:0;color:var(--ink2)}
+.steps pre{margin:12px 0 0;background:var(--dark);color:#E4E3DD;padding:16px 18px;border-radius:6px;font-size:13.5px;line-height:1.7;overflow-x:auto}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:32px;padding-bottom:32px;font-size:14px;color:var(--muted)}
+footer strong{color:var(--ink)}
+footer .links{display:flex;gap:24px;color:var(--ink)}
+
+/* MODAL */
+dialog{width:min(600px,calc(100vw - 32px));padding:0;border:0;border-radius:10px;background:var(--bg);color:var(--ink);box-shadow:0 24px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,20,20,.62)}
+dialog[open]{animation:pop .16s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.m-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:24px 24px 0}
+.m-head .tag{display:inline-block;margin-bottom:8px;color:var(--muted)}
+.m-head h2{font-size:28px}
+.m-head p{margin:8px 0 0;color:var(--muted)}
+.x{flex-shrink:0;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;background:transparent;cursor:pointer}
+.x:hover{border-color:var(--ink)}
+.files{list-style:none;margin:24px 0 0;padding:0}
+.file{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:20px 24px;border-top:1px solid var(--line)}
+.fmt{width:52px;height:52px;flex-shrink:0;display:grid;place-items:center;border:1px solid var(--ink);border-radius:6px;font:500 13px var(--mono)}
+.file .meta{flex:1 1 220px;min-width:0}
+.file .fname{font:500 15px var(--mono);word-break:break-all}
+.file .fdesc{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.file .btn{min-height:44px;padding:10px 18px}
+.btn[aria-disabled="true"]{background:transparent;border-color:var(--line);color:var(--muted);cursor:not-allowed;transform:none}
+.m-foot{padding:16px 24px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .hero{padding-top:56px;gap:40px}
+  .sec{padding-top:72px;padding-bottom:72px}
+  h2{font-size:34px}
+  .navlinks .nl{display:none}
+  .card{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="logo" href="#top"><span>V</span>VividOS</a>
+    <div class="navlinks">
+      <a class="nl" href="#features" data-i18n="nav.features">Features</a>
+      <a class="nl" href="#ki" data-i18n="nav.ai">KI-Hinweis</a>
+      <a class="nl" href="#editionen" data-i18n="nav.editions">Editionen</a>
+      <a class="nl" href="#installation" data-i18n="nav.install">Installation</a>
+      <a class="nl" href="#" data-link="github">GitHub</a>
+      <label class="lang">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.25" stroke="#141414" stroke-width="1.4"/><path d="M1.75 8h12.5M8 1.75c1.8 1.9 2.6 4 2.6 6.25S9.8 12.35 8 14.25M8 1.75C6.2 3.65 5.4 5.75 5.4 8s.8 4.35 2.6 6.25" stroke="#141414" stroke-width="1.4"/></svg>
+        <span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" data-i18n="lang">Sprache</span>
+        <select id="lang">
+          <option value="de">Deutsch</option>
+          <option value="en">English</option>
+          <option value="da">Dansk</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="it">Italiano</option>
+          <option value="nl">Nederlands</option>
+          <option value="pt">Português</option>
+        </select>
+      </label>
+      <a class="btn btn-dark" href="#editionen" data-i18n="nav.download">Download</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="wrap hero">
+  <div>
+    <p class="kicker">HOBBY-OS · OPEN SOURCE · MULTIBOOT2</p>
+    <h1 data-i18n="hero.title">Ein eigenes Betriebssystem. Von Grund auf.</h1>
+    <p class="lead" data-i18n="hero.lead">VividOS ist ein Unix-artiges Betriebssystem mit eigener Oberfläche, eigenem Display-Server und eigenem App-Format. Gebootet über GRUB, gebaut in C und Assembly.</p>
+    <div class="ctas">
+      <a class="btn btn-accent" href="#editionen"><span data-i18n="hero.cta">Jetzt installieren</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v10M3.5 7.5 8 12l4.5-4.5" stroke="#141414" stroke-width="1.8" stroke-linecap="square"/></svg></a>
+      <a class="btn btn-line" href="#" data-link="github" data-i18n="hero.src">Quellcode ansehen</a>
+    </div>
+  </div>
+  <div class="term" aria-hidden="true">
+    <div class="term-bar">
+      <span>vivid_terminal — /root</span>
+      <div>
+        <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 9h8" stroke="#A3A29C" stroke-width="1.5"/></svg>
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="2" y="2" width="8" height="8" stroke="#A3A29C" stroke-width="1.5"/></svg>
+        <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="#A3A29C" stroke-width="1.5"/></svg>
+      </div>
+    </div>
+<pre><span class="dim">GRUB  Multiboot2 → VividOS</span>
+[ <span class="ok">ok</span> ] Kernel loaded
+[ <span class="ok">ok</span> ] Mouse &amp; keyboard detected
+[ <span class="ok">ok</span> ] VivLand started
+[ <span class="ok">ok</span> ] VividDesk theme: breeze.css
+[ <span class="ok">ok</span> ] Live session (admin)
+
+<span class="dim">root@vivid</span>:/# ls system/share/apps
+vivid_terminal_app
+<span class="dim">root@vivid</span>:/# <span class="cursor">&#160;</span></pre>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <span><b>Boot:</b> GRUB / Multiboot2</span>
+    <span><b>Display:</b> VivLand</span>
+    <span><b>UI:</b> VividDesk</span>
+    <span><b>Apps:</b> .vapp</span>
+    <span><b data-i18n="strip.langs">Sprachen</b><b>:</b> C · C++ · NASM</span>
+    <span data-i18n="strip.code">Code: größtenteils Claude Opus 5.5</span>
+  </div>
+</div>
+
+<section id="features" class="wrap sec">
+  <div class="sec-head">
+    <h2 data-i18n="feat.title">Was drinsteckt</h2>
+    <p data-i18n="feat.lead">Kein Linux-Fork. Kernel, Oberfläche und Display-Server sind eigene Entwicklungen.</p>
+  </div>
+  <div class="feats">
+    <div class="feat"><p class="n">01</p><h3>VividDesk</h3><p data-i18n="f1.d">Eigenes UI-Toolkit mit Taskbar, Fenstern, Startmenü, System-Tray und Benachrichtigungen. Dazu Widgets wie Eingabefeld, Label, Bild, ComboBox und Drag &amp; Drop.</p></div>
+    <div class="feat"><p class="n">02</p><h3>VivLand</h3><p data-i18n="f2.d">Der Display-Server von VividOS – vergleichbar mit Wayland unter Linux. Er bringt Fenster, Maus und Eingaben auf den Bildschirm.</p></div>
+    <div class="feat"><p class="n">03</p><h3 data-i18n="f3.t">Theming mit CSS</h3><p><span data-i18n="f3.d">Standardmäßig ein Breeze-ähnlicher Look. Jedes Shell-Element ist eine .css-Datei unter</span> <code>/root/system/customizable/vividdesk/</code></p></div>
+    <div class="feat"><p class="n">04</p><h3 data-i18n="f4.t">.vapp Apps</h3><p><span data-i18n="f4.d">Eigenes App-Format, ähnlich .desktop bzw. AppImage. Apps liegen in eigenen Ordnern unter</span> <code>system/share/apps</code></p></div>
+    <div class="feat"><p class="n">05</p><h3>Vivid Terminal</h3><p data-i18n="f5.d">Grafisches Terminal mit denselben Shell-Befehlen wie die Textkonsole. Die erste native App für VividOS.</p></div>
+    <div class="feat"><p class="n">06</p><h3 data-i18n="f6.t">Live-Modus</h3><p data-i18n="f6.d">Booten und loslegen: Die Live-Session startet direkt als Admin, ohne Login. Wallpaper, Icons und Schriften lassen sich austauschen.</p></div>
+  </div>
+</section>
+
+<section id="ki" class="ai">
+  <div class="wrap sec">
+    <div class="txt">
+      <p class="kicker" data-i18n="ai.kicker">TRANSPARENZ</p>
+      <h2 data-i18n="ai.title">Mit KI gebaut – und das sagen wir offen.</h2>
+      <p data-i18n="ai.p1">Der größte Teil des Codes von VividOS wurde von Claude Opus 5.5 geschrieben, einem KI-Modell von Anthropic. Nur ein kleiner Teil stammt direkt vom Entwickler.</p>
+      <p data-i18n="ai.p2">Die Richtung gibt aber der Entwickler vor. Jede Änderung wird geprüft, damit das Ergebnis dem entspricht, was für VividOS geplant ist.</p>
+    </div>
+    <div class="who">
+      <h3 data-i18n="ai.who">Wer macht was</h3>
+      <dl>
+        <div><dt data-i18n="ai.dev">Entwickler</dt><dd data-i18n="ai.r1">Idee, Architektur und Anforderungen</dd></div>
+        <div class="ai-row"><dt>Claude Opus 5.5</dt><dd data-i18n="ai.r2">Großteil des Codes</dd></div>
+        <div><dt data-i18n="ai.dev">Entwickler</dt><dd data-i18n="ai.r3">Prüft jede Änderung, testet in QEMU und entscheidet</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="editionen" class="editions">
+  <div class="wrap sec">
+    <p class="kicker">DOWNLOAD</p>
+    <h2 data-i18n="ed.title">Edition wählen</h2>
+    <p class="sub" data-i18n="ed.lead">Drei Varianten, ein Kernel. Nimm die, die zu deinem Einsatz passt.</p>
+    <div class="cards">
+
+      <article class="card">
+        <div class="card-top"><h3>RAW</h3><span class="tag">SERVER</span></div>
+        <p data-i18n="raw.desc">Nur Terminal. Für Server und alle, die keine grafische Oberfläche brauchen.</p>
+        <ul>
+          <li data-i18n="raw.l1">Kernel + Shell</li>
+          <li data-i18n="raw.l2">Kein VividDesk, kein VivLand</li>
+          <li data-i18n="raw.l3">Minimaler Ressourcenbedarf</li>
+        </ul>
+        <button class="btn btn-ghost" type="button" data-edition="raw"><span class="lbl">RAW herunterladen</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v10M3.5 7.5 8 12l4.5-4.5M2 14.5h12" stroke="#EFEEE9" stroke-width="1.6" stroke-linecap="square"/></svg></button>
+      </article>
+
+      <article class="card rec">
+        <div class="card-top"><h3>VividOS</h3><span class="tag" data-i18n="base.tag">EMPFOHLEN</span></div>
+        <p data-i18n="base.desc">Der Basis-Workspace für Nutzer. Komplette Oberfläche, direkt startklar.</p>
+        <ul>
+          <li>VividDesk + VivLand</li>
+          <li data-i18n="base.l2">Vivid Terminal &amp; .vapp-Support</li>
+          <li data-i18n="base.l3">Anpassbares Theming</li>
+        </ul>
+        <button class="btn btn-accent" type="button" data-edition="vividos"><span class="lbl">VividOS herunterladen</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v10M3.5 7.5 8 12l4.5-4.5M2 14.5h12" stroke="#141414" stroke-width="1.6" stroke-linecap="square"/></svg></button>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3>ENDOR</h3><span class="tag">NIGHTLY</span></div>
+        <p data-i18n="endor.desc">Der neueste Stand aus der Entwicklung. Neue Features zuerst – kann instabil sein.</p>
+        <ul>
+          <li data-i18n="endor.l1">Aktuelle Builds</li>
+          <li data-i18n="endor.l2">Ungetestete Features</li>
+          <li data-i18n="endor.l3">Für Tester &amp; Entwickler</li>
+        </ul>
+        <button class="btn btn-ghost" type="button" data-edition="endor"><span class="lbl">ENDOR herunterladen</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v10M3.5 7.5 8 12l4.5-4.5M2 14.5h12" stroke="#EFEEE9" stroke-width="1.6" stroke-linecap="square"/></svg></button>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="installation" class="wrap sec install">
+  <div>
+    <h2 data-i18n="inst.title">Installation</h2>
+    <p data-i18n="inst.lead">Auf echter Hardware per USB-Stick oder zum Ausprobieren in einer VM.</p>
+  </div>
+  <ol class="steps">
+    <li><span class="n">01</span><div>
+      <h3 data-i18n="s1.t">Image herunterladen</h3>
+      <p data-i18n="s1.d">Wähle oben RAW, VividOS oder ENDOR und dann das Format: .iso oder .img.</p>
+    </div></li>
+    <li><span class="n">02</span><div>
+      <h3 data-i18n="s2.t">Auf USB schreiben – oder in QEMU starten</h3>
+<pre><span class="dim" data-i18n="s2.c1"># USB-Stick (sdX anpassen!)</span>
+sudo dd if=base_vividos_image.img of=/dev/sdX bs=4M status=progress
+
+<span class="dim" data-i18n="s2.c2"># oder virtuell</span>
+qemu-system-x86_64 -cdrom base_vividos_image.iso</pre>
+    </div></li>
+    <li><span class="n">03</span><div>
+      <h3 data-i18n="s3.t">Booten</h3>
+      <p data-i18n="s3.d">Im GRUB-Menü VividOS auswählen. Die Live-Session startet ohne Login.</p>
+    </div></li>
+  </ol>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><strong>VividOS</strong> <span data-i18n="foot.by">— ein Open-Source-Projekt von Merdo · Code größtenteils von Claude Opus 5.5</span></span>
+    <div class="links">
+      <a class="nl" href="#" data-link="github">GitHub</a>
+      <a class="nl" href="#editionen" data-i18n="nav.download">Download</a>
+      <a class="nl" href="#top" data-i18n="foot.top">Nach oben</a>
+    </div>
+  </div>
+</footer>
+
+<!-- DOWNLOAD-POPUP -->
+<dialog id="dl" aria-labelledby="m-title">
+  <div class="m-head">
+    <div>
+      <span class="tag mono" id="m-tag">SERVER</span>
+      <h2 id="m-title">RAW herunterladen</h2>
+      <p data-i18n="m.lead">Wähle das Image-Format.</p>
+    </div>
+    <button class="x" type="button" id="m-close" aria-label="Schließen">
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="#141414" stroke-width="1.6"/></svg>
+    </button>
+  </div>
+  <ul class="files">
+    <li class="file" data-fmt="iso">
+      <span class="fmt">ISO</span>
+      <div class="meta"><div class="fname">raw_vividos_image.iso</div><p class="fdesc" data-i18n="m.iso">Für virtuelle Maschinen (QEMU, VirtualBox) und CD/DVD.</p></div>
+      <a class="btn btn-accent" href="#">Herunterladen</a>
+    </li>
+    <li class="file" data-fmt="img">
+      <span class="fmt">IMG</span>
+      <div class="meta"><div class="fname">raw_vividos_image.img</div><p class="fdesc" data-i18n="m.img">Rohes Disk-Image zum direkten Schreiben auf USB (dd, Etcher).</p></div>
+      <a class="btn btn-line" href="#">Herunterladen</a>
+    </li>
+  </ul>
+  <div class="m-foot" data-i18n="m.foot">VividOS wird größtenteils von Claude Opus 5.5 geschrieben und vom Entwickler geprüft.</div>
+</dialog>
+
+<script>
+/* =====================================================================
+   KONFIGURATION – hier Links eintragen ("#" = noch nicht verfügbar)
+   ===================================================================== */
+const GITHUB = "#";
+
+const DOWNLOADS = {
+  raw: {
+    name: "RAW", tag: "SERVER",
+    iso: { file: "raw_vividos_image.iso",   url: "#" },
+    img: { file: "raw_vividos_image.img",   url: "#" }
+  },
+  vividos: {
+    name: "VividOS", tagKey: "base.tag",
+    iso: { file: "base_vividos_image.iso",  url: "#" },
+    img: { file: "base_vividos_image.img",  url: "#" }
+  },
+  endor: {
+    name: "ENDOR", tag: "NIGHTLY",
+    iso: { file: "endor_vividos_image.iso", url: "#" },
+    img: { file: "endor_vividos_image.img", url: "#" }
+  }
+};
+
+/* =====================================================================
+   ÜBERSETZUNGEN – neue Sprache: Objekt kopieren + <option> im Menü
+   ===================================================================== */
+const I18N = {
+de:{
+"title":"VividOS – Eigenes Betriebssystem","lang":"Sprache",
+"nav.features":"Features","nav.ai":"KI-Hinweis","nav.editions":"Editionen","nav.install":"Installation","nav.download":"Download",
+"hero.title":"Ein eigenes Betriebssystem. Von Grund auf.",
+"hero.lead":"VividOS ist ein Unix-artiges Betriebssystem mit eigener Oberfläche, eigenem Display-Server und eigenem App-Format. Gebootet über GRUB, gebaut in C und Assembly.",
+"hero.cta":"Jetzt installieren","hero.src":"Quellcode ansehen",
+"strip.langs":"Sprachen","strip.code":"Code: größtenteils Claude Opus 5.5",
+"feat.title":"Was drinsteckt","feat.lead":"Kein Linux-Fork. Kernel, Oberfläche und Display-Server sind eigene Entwicklungen.",
+"f1.d":"Eigenes UI-Toolkit mit Taskbar, Fenstern, Startmenü, System-Tray und Benachrichtigungen. Dazu Widgets wie Eingabefeld, Label, Bild, ComboBox und Drag & Drop.",
+"f2.d":"Der Display-Server von VividOS – vergleichbar mit Wayland unter Linux. Er bringt Fenster, Maus und Eingaben auf den Bildschirm.",
+"f3.t":"Theming mit CSS","f3.d":"Standardmäßig ein Breeze-ähnlicher Look. Jedes Shell-Element ist eine .css-Datei unter",
+"f4.t":".vapp Apps","f4.d":"Eigenes App-Format, ähnlich .desktop bzw. AppImage. Apps liegen in eigenen Ordnern unter",
+"f5.d":"Grafisches Terminal mit denselben Shell-Befehlen wie die Textkonsole. Die erste native App für VividOS.",
+"f6.t":"Live-Modus","f6.d":"Booten und loslegen: Die Live-Session startet direkt als Admin, ohne Login. Wallpaper, Icons und Schriften lassen sich austauschen.",
+"ai.kicker":"TRANSPARENZ","ai.title":"Mit KI gebaut – und das sagen wir offen.",
+"ai.p1":"Der größte Teil des Codes von VividOS wurde von Claude Opus 5.5 geschrieben, einem KI-Modell von Anthropic. Nur ein kleiner Teil stammt direkt vom Entwickler.",
+"ai.p2":"Die Richtung gibt aber der Entwickler vor. Jede Änderung wird geprüft, damit das Ergebnis dem entspricht, was für VividOS geplant ist.",
+"ai.who":"Wer macht was","ai.dev":"Entwickler","ai.r1":"Idee, Architektur und Anforderungen","ai.r2":"Großteil des Codes","ai.r3":"Prüft jede Änderung, testet in QEMU und entscheidet",
+"ed.title":"Edition wählen","ed.lead":"Drei Varianten, ein Kernel. Nimm die, die zu deinem Einsatz passt.",
+"raw.desc":"Nur Terminal. Für Server und alle, die keine grafische Oberfläche brauchen.","raw.l1":"Kernel + Shell","raw.l2":"Kein VividDesk, kein VivLand","raw.l3":"Minimaler Ressourcenbedarf",
+"base.tag":"EMPFOHLEN","base.desc":"Der Basis-Workspace für Nutzer. Komplette Oberfläche, direkt startklar.","base.l2":"Vivid Terminal & .vapp-Support","base.l3":"Anpassbares Theming",
+"endor.desc":"Der neueste Stand aus der Entwicklung. Neue Features zuerst – kann instabil sein.","endor.l1":"Aktuelle Builds","endor.l2":"Ungetestete Features","endor.l3":"Für Tester & Entwickler",
+"dl.btn":"{0} herunterladen",
+"inst.title":"Installation","inst.lead":"Auf echter Hardware per USB-Stick oder zum Ausprobieren in einer VM.",
+"s1.t":"Image herunterladen","s1.d":"Wähle oben RAW, VividOS oder ENDOR und dann das Format: .iso oder .img.",
+"s2.t":"Auf USB schreiben – oder in QEMU starten","s2.c1":"# USB-Stick (sdX anpassen!)","s2.c2":"# oder virtuell",
+"s3.t":"Booten","s3.d":"Im GRUB-Menü VividOS auswählen. Die Live-Session startet ohne Login.",
+"foot.by":"— ein Open-Source-Projekt von Merdo · Code größtenteils von Claude Opus 5.5","foot.top":"Nach oben",
+"m.lead":"Wähle das Image-Format.","m.iso":"Für virtuelle Maschinen (QEMU, VirtualBox) und CD/DVD.","m.img":"Rohes Disk-Image zum direkten Schreiben auf USB (dd, Etcher).",
+"m.dl":"Herunterladen","m.na":"Noch nicht verfügbar","m.close":"Schließen","m.foot":"VividOS wird größtenteils von Claude Opus 5.5 geschrieben und vom Entwickler geprüft."
+},
+en:{
+"title":"VividOS – An operating system of its own","lang":"Language",
+"nav.features":"Features","nav.ai":"AI notice","nav.editions":"Editions","nav.install":"Installation","nav.download":"Download",
+"hero.title":"An operating system of its own. Built from scratch.",
+"hero.lead":"VividOS is a Unix-like operating system with its own interface, its own display server and its own app format. Booted via GRUB, written in C and assembly.",
+"hero.cta":"Install now","hero.src":"View source",
+"strip.langs":"Languages","strip.code":"Code: mostly Claude Opus 5.5",
+"feat.title":"What's inside","feat.lead":"Not a Linux fork. The kernel, interface and display server are all built in-house.",
+"f1.d":"Its own UI toolkit with taskbar, windows, start menu, system tray and notifications. Plus widgets like input field, label, image, combo box and drag & drop.",
+"f2.d":"The VividOS display server – comparable to Wayland on Linux. It puts windows, the mouse and input on screen.",
+"f3.t":"Theming with CSS","f3.d":"A Breeze-like look by default. Every shell element is a .css file in",
+"f4.t":".vapp apps","f4.d":"Its own app format, similar to .desktop or AppImage. Apps live in their own folders under",
+"f5.d":"A graphical terminal with the same shell commands as the text console. The first native app for VividOS.",
+"f6.t":"Live mode","f6.d":"Boot and go: the live session starts straight as admin, no login. Wallpapers, icons and fonts are swappable.",
+"ai.kicker":"TRANSPARENCY","ai.title":"Built with AI – and we say so openly.",
+"ai.p1":"Most of the VividOS code was written by Claude Opus 5.5, an AI model by Anthropic. Only a small part comes directly from the developer.",
+"ai.p2":"The developer sets the direction, though. Every change is reviewed to make sure the result matches what is planned for VividOS.",
+"ai.who":"Who does what","ai.dev":"Developer","ai.r1":"Idea, architecture and requirements","ai.r2":"Most of the code","ai.r3":"Reviews every change, tests in QEMU and decides",
+"ed.title":"Choose an edition","ed.lead":"Three variants, one kernel. Pick the one that fits your use.",
+"raw.desc":"Terminal only. For servers and anyone who doesn't need a graphical interface.","raw.l1":"Kernel + shell","raw.l2":"No VividDesk, no VivLand","raw.l3":"Minimal resource usage",
+"base.tag":"RECOMMENDED","base.desc":"The base workspace for users. Full interface, ready to go.","base.l2":"Vivid Terminal & .vapp support","base.l3":"Customizable theming",
+"endor.desc":"The latest state of development. New features first – may be unstable.","endor.l1":"Latest builds","endor.l2":"Untested features","endor.l3":"For testers & developers",
+"dl.btn":"Download {0}",
+"inst.title":"Installation","inst.lead":"On real hardware via USB stick, or in a VM to try it out.",
+"s1.t":"Download the image","s1.d":"Pick RAW, VividOS or ENDOR above, then the format: .iso or .img.",
+"s2.t":"Write to USB – or start in QEMU","s2.c1":"# USB stick (adjust sdX!)","s2.c2":"# or virtually",
+"s3.t":"Boot","s3.d":"Select VividOS in the GRUB menu. The live session starts without a login.",
+"foot.by":"— an open-source project by Merdo · code mostly by Claude Opus 5.5","foot.top":"Back to top",
+"m.lead":"Choose the image format.","m.iso":"For virtual machines (QEMU, VirtualBox) and CD/DVD.","m.img":"Raw disk image for writing directly to USB (dd, Etcher).",
+"m.dl":"Download","m.na":"Not available yet","m.close":"Close","m.foot":"VividOS is mostly written by Claude Opus 5.5 and reviewed by the developer."
+},
+da:{
+"title":"VividOS – Et helt eget styresystem","lang":"Sprog",
+"nav.features":"Funktioner","nav.ai":"AI-oplysning","nav.editions":"Udgaver","nav.install":"Installation","nav.download":"Download",
+"hero.title":"Et helt eget styresystem. Bygget fra bunden.",
+"hero.lead":"VividOS er et Unix-lignende styresystem med sin egen brugerflade, sin egen displayserver og sit eget app-format. Starter via GRUB, skrevet i C og assembly.",
+"hero.cta":"Installer nu","hero.src":"Se kildekoden",
+"strip.langs":"Sprog","strip.code":"Kode: primært Claude Opus 5.5",
+"feat.title":"Hvad er der indeni","feat.lead":"Ikke en Linux-fork. Kerne, brugerflade og displayserver er egenudviklede.",
+"f1.d":"Eget UI-toolkit med proceslinje, vinduer, startmenu, systembakke og notifikationer. Desuden widgets som inputfelt, label, billede, kombinationsboks og træk-og-slip.",
+"f2.d":"VividOS' displayserver – sammenlignelig med Wayland på Linux. Den bringer vinduer, mus og input på skærmen.",
+"f3.t":"Temaer med CSS","f3.d":"Et Breeze-lignende udseende som standard. Hvert shell-element er en .css-fil under",
+"f4.t":".vapp-apps","f4.d":"Eget app-format, ligesom .desktop eller AppImage. Apps ligger i egne mapper under",
+"f5.d":"Grafisk terminal med de samme shell-kommandoer som tekstkonsollen. Den første native app til VividOS.",
+"f6.t":"Live-tilstand","f6.d":"Start og kom i gang: Live-sessionen starter direkte som admin, uden login. Baggrunde, ikoner og skrifttyper kan udskiftes.",
+"ai.kicker":"GENNEMSIGTIGHED","ai.title":"Bygget med AI – og det siger vi åbent.",
+"ai.p1":"Størstedelen af VividOS' kode er skrevet af Claude Opus 5.5, en AI-model fra Anthropic. Kun en lille del stammer direkte fra udvikleren.",
+"ai.p2":"Men det er udvikleren, der sætter retningen. Hver ændring bliver gennemgået, så resultatet svarer til det, der er planlagt for VividOS.",
+"ai.who":"Hvem gør hvad","ai.dev":"Udvikler","ai.r1":"Idé, arkitektur og krav","ai.r2":"Størstedelen af koden","ai.r3":"Gennemgår hver ændring, tester i QEMU og beslutter",
+"ed.title":"Vælg udgave","ed.lead":"Tre varianter, én kerne. Vælg den, der passer til dit behov.",
+"raw.desc":"Kun terminal. Til servere og alle, der ikke har brug for en grafisk brugerflade.","raw.l1":"Kerne + shell","raw.l2":"Ingen VividDesk, ingen VivLand","raw.l3":"Minimalt ressourceforbrug",
+"base.tag":"ANBEFALET","base.desc":"Basis-arbejdsmiljøet til brugere. Komplet brugerflade, klar til brug.","base.l2":"Vivid Terminal & .vapp-understøttelse","base.l3":"Tilpasselige temaer",
+"endor.desc":"Den nyeste udviklingsversion. Nye funktioner først – kan være ustabil.","endor.l1":"Nyeste builds","endor.l2":"Utestede funktioner","endor.l3":"Til testere & udviklere",
+"dl.btn":"Download {0}",
+"inst.title":"Installation","inst.lead":"På rigtig hardware via USB-stik eller i en VM for at prøve det.",
+"s1.t":"Download imaget","s1.d":"Vælg RAW, VividOS eller ENDOR ovenfor og derefter formatet: .iso eller .img.",
+"s2.t":"Skriv til USB – eller start i QEMU","s2.c1":"# USB-stik (tilpas sdX!)","s2.c2":"# eller virtuelt",
+"s3.t":"Start","s3.d":"Vælg VividOS i GRUB-menuen. Live-sessionen starter uden login.",
+"foot.by":"— et open source-projekt af Merdo · koden primært skrevet af Claude Opus 5.5","foot.top":"Til toppen",
+"m.lead":"Vælg image-format.","m.iso":"Til virtuelle maskiner (QEMU, VirtualBox) og cd/dvd.","m.img":"Råt disk-image til at skrive direkte på USB (dd, Etcher).",
+"m.dl":"Download","m.na":"Ikke tilgængelig endnu","m.close":"Luk","m.foot":"VividOS er primært skrevet af Claude Opus 5.5 og gennemgået af udvikleren."
+},
+es:{
+"title":"VividOS – Un sistema operativo propio","lang":"Idioma",
+"nav.features":"Funciones","nav.ai":"Aviso sobre IA","nav.editions":"Ediciones","nav.install":"Instalación","nav.download":"Descargar",
+"hero.title":"Un sistema operativo propio. Desde cero.",
+"hero.lead":"VividOS es un sistema operativo tipo Unix con su propia interfaz, su propio servidor gráfico y su propio formato de apps. Arranca con GRUB, escrito en C y ensamblador.",
+"hero.cta":"Instalar ahora","hero.src":"Ver código fuente",
+"strip.langs":"Lenguajes","strip.code":"Código: mayormente Claude Opus 5.5",
+"feat.title":"Qué incluye","feat.lead":"No es un fork de Linux. El kernel, la interfaz y el servidor gráfico son desarrollos propios.",
+"f1.d":"Toolkit de interfaz propio con barra de tareas, ventanas, menú de inicio, bandeja del sistema y notificaciones. Además, widgets como campo de texto, etiqueta, imagen, lista desplegable y arrastrar y soltar.",
+"f2.d":"El servidor gráfico de VividOS, comparable a Wayland en Linux. Lleva ventanas, ratón y entrada a la pantalla.",
+"f3.t":"Temas con CSS","f3.d":"Aspecto similar a Breeze por defecto. Cada elemento del escritorio es un archivo .css en",
+"f4.t":"Apps .vapp","f4.d":"Formato de apps propio, similar a .desktop o AppImage. Cada app tiene su propia carpeta en",
+"f5.d":"Terminal gráfica con los mismos comandos que la consola de texto. La primera app nativa de VividOS.",
+"f6.t":"Modo live","f6.d":"Arrancar y listo: la sesión live se inicia directamente como administrador, sin login. Fondos, iconos y fuentes se pueden cambiar.",
+"ai.kicker":"TRANSPARENCIA","ai.title":"Hecho con IA, y lo decimos abiertamente.",
+"ai.p1":"La mayor parte del código de VividOS la ha escrito Claude Opus 5.5, un modelo de IA de Anthropic. Solo una pequeña parte procede directamente del desarrollador.",
+"ai.p2":"Pero la dirección la marca el desarrollador. Cada cambio se revisa para que el resultado sea lo que está planeado para VividOS.",
+"ai.who":"Quién hace qué","ai.dev":"Desarrollador","ai.r1":"Idea, arquitectura y requisitos","ai.r2":"La mayor parte del código","ai.r3":"Revisa cada cambio, prueba en QEMU y decide",
+"ed.title":"Elige una edición","ed.lead":"Tres variantes, un kernel. Elige la que se adapte a tu uso.",
+"raw.desc":"Solo terminal. Para servidores y para quien no necesita interfaz gráfica.","raw.l1":"Kernel + shell","raw.l2":"Sin VividDesk ni VivLand","raw.l3":"Consumo mínimo de recursos",
+"base.tag":"RECOMENDADO","base.desc":"El espacio de trabajo base para usuarios. Interfaz completa, lista para usar.","base.l2":"Vivid Terminal y soporte .vapp","base.l3":"Temas personalizables",
+"endor.desc":"Lo último del desarrollo. Las novedades primero; puede ser inestable.","endor.l1":"Builds recientes","endor.l2":"Funciones sin probar","endor.l3":"Para testers y desarrolladores",
+"dl.btn":"Descargar {0}",
+"inst.title":"Instalación","inst.lead":"En hardware real con una memoria USB o en una máquina virtual para probarlo.",
+"s1.t":"Descargar la imagen","s1.d":"Elige arriba RAW, VividOS o ENDOR y después el formato: .iso o .img.",
+"s2.t":"Grabar en USB o iniciar en QEMU","s2.c1":"# Memoria USB (¡ajusta sdX!)","s2.c2":"# o en una máquina virtual",
+"s3.t":"Arrancar","s3.d":"Selecciona VividOS en el menú de GRUB. La sesión live se inicia sin login.",
+"foot.by":"— un proyecto de código abierto de Merdo · código escrito mayormente por Claude Opus 5.5","foot.top":"Volver arriba",
+"m.lead":"Elige el formato de imagen.","m.iso":"Para máquinas virtuales (QEMU, VirtualBox) y CD/DVD.","m.img":"Imagen de disco en bruto para grabar directamente en USB (dd, Etcher).",
+"m.dl":"Descargar","m.na":"Aún no disponible","m.close":"Cerrar","m.foot":"VividOS está escrito mayormente por Claude Opus 5.5 y lo revisa el desarrollador."
+},
+fr:{
+"title":"VividOS – Un système d’exploitation à part entière","lang":"Langue",
+"nav.features":"Fonctionnalités","nav.ai":"Mention IA","nav.editions":"Éditions","nav.install":"Installation","nav.download":"Télécharger",
+"hero.title":"Un système d’exploitation à part entière. Conçu de zéro.",
+"hero.lead":"VividOS est un système d’exploitation de type Unix avec sa propre interface, son propre serveur d’affichage et son propre format d’applications. Démarrage via GRUB, écrit en C et en assembleur.",
+"hero.cta":"Installer maintenant","hero.src":"Voir le code source",
+"strip.langs":"Langages","strip.code":"Code : en majorité Claude Opus 5.5",
+"feat.title":"Ce qu’il contient","feat.lead":"Pas un fork de Linux. Le noyau, l’interface et le serveur d’affichage sont des développements propres.",
+"f1.d":"Une boîte à outils d’interface maison avec barre des tâches, fenêtres, menu Démarrer, zone de notification et notifications. Plus des widgets : champ de saisie, étiquette, image, liste déroulante et glisser-déposer.",
+"f2.d":"Le serveur d’affichage de VividOS, comparable à Wayland sous Linux. Il affiche les fenêtres et gère la souris et les entrées.",
+"f3.t":"Thèmes en CSS","f3.d":"Un look proche de Breeze par défaut. Chaque élément du bureau est un fichier .css dans",
+"f4.t":"Applications .vapp","f4.d":"Un format d’applications maison, proche de .desktop ou AppImage. Chaque application a son propre dossier dans",
+"f5.d":"Un terminal graphique avec les mêmes commandes que la console texte. La première application native de VividOS.",
+"f6.t":"Mode live","f6.d":"Démarrer et c’est parti : la session live s’ouvre directement en administrateur, sans connexion. Fonds d’écran, icônes et polices sont remplaçables.",
+"ai.kicker":"TRANSPARENCE","ai.title":"Conçu avec l’IA – et nous le disons ouvertement.",
+"ai.p1":"La majeure partie du code de VividOS a été écrite par Claude Opus 5.5, un modèle d’IA d’Anthropic. Seule une petite partie vient directement du développeur.",
+"ai.p2":"C’est toutefois le développeur qui fixe la direction. Chaque modification est vérifiée pour que le résultat corresponde à ce qui est prévu pour VividOS.",
+"ai.who":"Qui fait quoi","ai.dev":"Développeur","ai.r1":"Idée, architecture et exigences","ai.r2":"La majeure partie du code","ai.r3":"Vérifie chaque modification, teste dans QEMU et décide",
+"ed.title":"Choisir une édition","ed.lead":"Trois variantes, un seul noyau. Prenez celle qui correspond à votre usage.",
+"raw.desc":"Terminal uniquement. Pour les serveurs et tous ceux qui n’ont pas besoin d’interface graphique.","raw.l1":"Noyau + shell","raw.l2":"Ni VividDesk ni VivLand","raw.l3":"Consommation minimale de ressources",
+"base.tag":"RECOMMANDÉ","base.desc":"L’espace de travail de base pour les utilisateurs. Interface complète, prête à l’emploi.","base.l2":"Vivid Terminal et prise en charge .vapp","base.l3":"Thèmes personnalisables",
+"endor.desc":"L’état le plus récent du développement. Les nouveautés d’abord – peut être instable.","endor.l1":"Builds récents","endor.l2":"Fonctionnalités non testées","endor.l3":"Pour testeurs et développeurs",
+"dl.btn":"Télécharger {0}",
+"inst.title":"Installation","inst.lead":"Sur du vrai matériel via une clé USB, ou dans une VM pour l’essayer.",
+"s1.t":"Télécharger l’image","s1.d":"Choisissez RAW, VividOS ou ENDOR ci-dessus, puis le format : .iso ou .img.",
+"s2.t":"Écrire sur USB – ou lancer dans QEMU","s2.c1":"# Clé USB (adaptez sdX !)","s2.c2":"# ou en virtuel",
+"s3.t":"Démarrer","s3.d":"Sélectionnez VividOS dans le menu GRUB. La session live démarre sans connexion.",
+"foot.by":"— un projet open source de Merdo · code écrit en majorité par Claude Opus 5.5","foot.top":"Haut de page",
+"m.lead":"Choisissez le format de l’image.","m.iso":"Pour les machines virtuelles (QEMU, VirtualBox) et les CD/DVD.","m.img":"Image disque brute à écrire directement sur USB (dd, Etcher).",
+"m.dl":"Télécharger","m.na":"Pas encore disponible","m.close":"Fermer","m.foot":"VividOS est écrit en majorité par Claude Opus 5.5 et vérifié par le développeur."
+},
+it:{
+"title":"VividOS – Un sistema operativo tutto suo","lang":"Lingua",
+"nav.features":"Funzionalità","nav.ai":"Nota sull’IA","nav.editions":"Edizioni","nav.install":"Installazione","nav.download":"Download",
+"hero.title":"Un sistema operativo tutto suo. Costruito da zero.",
+"hero.lead":"VividOS è un sistema operativo in stile Unix con una propria interfaccia, un proprio display server e un proprio formato di app. Si avvia tramite GRUB, scritto in C e assembly.",
+"hero.cta":"Installa ora","hero.src":"Vedi il codice sorgente",
+"strip.langs":"Linguaggi","strip.code":"Codice: per lo più Claude Opus 5.5",
+"feat.title":"Cosa c’è dentro","feat.lead":"Non è un fork di Linux. Kernel, interfaccia e display server sono sviluppi propri.",
+"f1.d":"Un toolkit UI proprio con barra delle applicazioni, finestre, menu Start, area di notifica e notifiche. In più widget come campo di testo, etichetta, immagine, casella combinata e drag & drop.",
+"f2.d":"Il display server di VividOS, paragonabile a Wayland su Linux. Porta sullo schermo finestre, mouse e input.",
+"f3.t":"Temi con CSS","f3.d":"Aspetto simile a Breeze di default. Ogni elemento della shell è un file .css in",
+"f4.t":"App .vapp","f4.d":"Formato di app proprio, simile a .desktop o AppImage. Ogni app ha la sua cartella in",
+"f5.d":"Terminale grafico con gli stessi comandi della console testuale. La prima app nativa per VividOS.",
+"f6.t":"Modalità live","f6.d":"Avvia e usa: la sessione live parte direttamente come amministratore, senza login. Sfondi, icone e font si possono sostituire.",
+"ai.kicker":"TRASPARENZA","ai.title":"Costruito con l’IA – e lo diciamo apertamente.",
+"ai.p1":"La maggior parte del codice di VividOS è stata scritta da Claude Opus 5.5, un modello di IA di Anthropic. Solo una piccola parte proviene direttamente dallo sviluppatore.",
+"ai.p2":"La direzione però la decide lo sviluppatore. Ogni modifica viene controllata perché il risultato corrisponda a ciò che è previsto per VividOS.",
+"ai.who":"Chi fa cosa","ai.dev":"Sviluppatore","ai.r1":"Idea, architettura e requisiti","ai.r2":"La maggior parte del codice","ai.r3":"Controlla ogni modifica, testa in QEMU e decide",
+"ed.title":"Scegli un’edizione","ed.lead":"Tre varianti, un kernel. Scegli quella adatta al tuo uso.",
+"raw.desc":"Solo terminale. Per server e per chi non ha bisogno di un’interfaccia grafica.","raw.l1":"Kernel + shell","raw.l2":"Niente VividDesk né VivLand","raw.l3":"Consumo minimo di risorse",
+"base.tag":"CONSIGLIATA","base.desc":"Lo spazio di lavoro di base per gli utenti. Interfaccia completa, pronta all’uso.","base.l2":"Vivid Terminal e supporto .vapp","base.l3":"Temi personalizzabili",
+"endor.desc":"L’ultimo stato dello sviluppo. Novità in anteprima – può essere instabile.","endor.l1":"Build recenti","endor.l2":"Funzioni non testate","endor.l3":"Per tester e sviluppatori",
+"dl.btn":"Scarica {0}",
+"inst.title":"Installazione","inst.lead":"Su hardware reale tramite chiavetta USB, o in una VM per provarlo.",
+"s1.t":"Scarica l’immagine","s1.d":"Scegli sopra RAW, VividOS o ENDOR e poi il formato: .iso o .img.",
+"s2.t":"Scrivi su USB – o avvia in QEMU","s2.c1":"# Chiavetta USB (modifica sdX!)","s2.c2":"# oppure in virtuale",
+"s3.t":"Avvio","s3.d":"Seleziona VividOS nel menu di GRUB. La sessione live parte senza login.",
+"foot.by":"— un progetto open source di Merdo · codice scritto per lo più da Claude Opus 5.5","foot.top":"Torna su",
+"m.lead":"Scegli il formato dell’immagine.","m.iso":"Per macchine virtuali (QEMU, VirtualBox) e CD/DVD.","m.img":"Immagine disco raw da scrivere direttamente su USB (dd, Etcher).",
+"m.dl":"Scarica","m.na":"Non ancora disponibile","m.close":"Chiudi","m.foot":"VividOS è scritto per lo più da Claude Opus 5.5 e controllato dallo sviluppatore."
+},
+nl:{
+"title":"VividOS – Een eigen besturingssysteem","lang":"Taal",
+"nav.features":"Functies","nav.ai":"AI-vermelding","nav.editions":"Edities","nav.install":"Installatie","nav.download":"Download",
+"hero.title":"Een eigen besturingssysteem. Vanaf nul gebouwd.",
+"hero.lead":"VividOS is een Unix-achtig besturingssysteem met een eigen interface, een eigen displayserver en een eigen app-formaat. Opstarten via GRUB, geschreven in C en assembly.",
+"hero.cta":"Nu installeren","hero.src":"Broncode bekijken",
+"strip.langs":"Talen","strip.code":"Code: grotendeels Claude Opus 5.5",
+"feat.title":"Wat erin zit","feat.lead":"Geen Linux-fork. Kernel, interface en displayserver zijn eigen ontwikkelingen.",
+"f1.d":"Eigen UI-toolkit met taakbalk, vensters, startmenu, systeemvak en meldingen. Plus widgets zoals invoerveld, label, afbeelding, keuzelijst en slepen en neerzetten.",
+"f2.d":"De displayserver van VividOS – vergelijkbaar met Wayland op Linux. Hij brengt vensters, muis en invoer op het scherm.",
+"f3.t":"Thema’s met CSS","f3.d":"Standaard een Breeze-achtige look. Elk shell-onderdeel is een .css-bestand in",
+"f4.t":".vapp-apps","f4.d":"Eigen app-formaat, vergelijkbaar met .desktop of AppImage. Elke app heeft een eigen map in",
+"f5.d":"Grafische terminal met dezelfde shell-commando’s als de tekstconsole. De eerste native app voor VividOS.",
+"f6.t":"Live-modus","f6.d":"Opstarten en aan de slag: de live-sessie start direct als admin, zonder login. Achtergronden, iconen en lettertypen zijn te vervangen.",
+"ai.kicker":"TRANSPARANTIE","ai.title":"Gebouwd met AI – en dat zeggen we openlijk.",
+"ai.p1":"Het grootste deel van de code van VividOS is geschreven door Claude Opus 5.5, een AI-model van Anthropic. Slechts een klein deel komt rechtstreeks van de ontwikkelaar.",
+"ai.p2":"De richting bepaalt de ontwikkelaar wel. Elke wijziging wordt gecontroleerd, zodat het resultaat overeenkomt met wat er voor VividOS gepland is.",
+"ai.who":"Wie doet wat","ai.dev":"Ontwikkelaar","ai.r1":"Idee, architectuur en eisen","ai.r2":"Het grootste deel van de code","ai.r3":"Controleert elke wijziging, test in QEMU en beslist",
+"ed.title":"Kies een editie","ed.lead":"Drie varianten, één kernel. Kies de editie die bij jouw gebruik past.",
+"raw.desc":"Alleen terminal. Voor servers en iedereen die geen grafische interface nodig heeft.","raw.l1":"Kernel + shell","raw.l2":"Geen VividDesk, geen VivLand","raw.l3":"Minimaal resourcegebruik",
+"base.tag":"AANBEVOLEN","base.desc":"De basiswerkomgeving voor gebruikers. Volledige interface, direct klaar voor gebruik.","base.l2":"Vivid Terminal & .vapp-ondersteuning","base.l3":"Aanpasbare thema’s",
+"endor.desc":"De nieuwste stand van de ontwikkeling. Nieuwe functies eerst – kan instabiel zijn.","endor.l1":"Nieuwste builds","endor.l2":"Ongeteste functies","endor.l3":"Voor testers & ontwikkelaars",
+"dl.btn":"{0} downloaden",
+"inst.title":"Installatie","inst.lead":"Op echte hardware via een USB-stick, of in een VM om het uit te proberen.",
+"s1.t":"Image downloaden","s1.d":"Kies hierboven RAW, VividOS of ENDOR en daarna het formaat: .iso of .img.",
+"s2.t":"Naar USB schrijven – of starten in QEMU","s2.c1":"# USB-stick (pas sdX aan!)","s2.c2":"# of virtueel",
+"s3.t":"Opstarten","s3.d":"Kies VividOS in het GRUB-menu. De live-sessie start zonder login.",
+"foot.by":"— een open-sourceproject van Merdo · code grotendeels geschreven door Claude Opus 5.5","foot.top":"Naar boven",
+"m.lead":"Kies het image-formaat.","m.iso":"Voor virtuele machines (QEMU, VirtualBox) en cd/dvd.","m.img":"Ruwe disk-image om direct naar USB te schrijven (dd, Etcher).",
+"m.dl":"Downloaden","m.na":"Nog niet beschikbaar","m.close":"Sluiten","m.foot":"VividOS wordt grotendeels geschreven door Claude Opus 5.5 en gecontroleerd door de ontwikkelaar."
+},
+pt:{
+"title":"VividOS – Um sistema operacional próprio","lang":"Idioma",
+"nav.features":"Recursos","nav.ai":"Aviso sobre IA","nav.editions":"Edições","nav.install":"Instalação","nav.download":"Baixar",
+"hero.title":"Um sistema operacional próprio. Feito do zero.",
+"hero.lead":"VividOS é um sistema operacional estilo Unix com interface própria, servidor gráfico próprio e formato de apps próprio. Inicia via GRUB, escrito em C e assembly.",
+"hero.cta":"Instalar agora","hero.src":"Ver código-fonte",
+"strip.langs":"Linguagens","strip.code":"Código: em grande parte Claude Opus 5.5",
+"feat.title":"O que tem dentro","feat.lead":"Não é um fork do Linux. Kernel, interface e servidor gráfico são desenvolvimentos próprios.",
+"f1.d":"Toolkit de interface próprio com barra de tarefas, janelas, menu Iniciar, bandeja do sistema e notificações. Além de widgets como campo de texto, rótulo, imagem, caixa de seleção e arrastar e soltar.",
+"f2.d":"O servidor gráfico do VividOS – comparável ao Wayland no Linux. Leva janelas, mouse e entrada para a tela.",
+"f3.t":"Temas com CSS","f3.d":"Visual parecido com o Breeze por padrão. Cada elemento do shell é um arquivo .css em",
+"f4.t":"Apps .vapp","f4.d":"Formato de apps próprio, semelhante a .desktop ou AppImage. Cada app tem sua própria pasta em",
+"f5.d":"Terminal gráfico com os mesmos comandos do console de texto. O primeiro app nativo do VividOS.",
+"f6.t":"Modo live","f6.d":"Ligue e use: a sessão live inicia direto como administrador, sem login. Papéis de parede, ícones e fontes podem ser trocados.",
+"ai.kicker":"TRANSPARÊNCIA","ai.title":"Feito com IA – e dizemos isso abertamente.",
+"ai.p1":"A maior parte do código do VividOS foi escrita pelo Claude Opus 5.5, um modelo de IA da Anthropic. Só uma pequena parte vem diretamente do desenvolvedor.",
+"ai.p2":"Mas quem define a direção é o desenvolvedor. Cada alteração é revisada para que o resultado corresponda ao que está planejado para o VividOS.",
+"ai.who":"Quem faz o quê","ai.dev":"Desenvolvedor","ai.r1":"Ideia, arquitetura e requisitos","ai.r2":"A maior parte do código","ai.r3":"Revisa cada alteração, testa no QEMU e decide",
+"ed.title":"Escolha uma edição","ed.lead":"Três variantes, um kernel. Escolha a que combina com o seu uso.",
+"raw.desc":"Só terminal. Para servidores e para quem não precisa de interface gráfica.","raw.l1":"Kernel + shell","raw.l2":"Sem VividDesk e sem VivLand","raw.l3":"Uso mínimo de recursos",
+"base.tag":"RECOMENDADA","base.desc":"O ambiente de trabalho base para usuários. Interface completa, pronta para usar.","base.l2":"Vivid Terminal e suporte a .vapp","base.l3":"Temas personalizáveis",
+"endor.desc":"O estado mais recente do desenvolvimento. Novidades primeiro – pode ser instável.","endor.l1":"Builds recentes","endor.l2":"Recursos não testados","endor.l3":"Para testadores e desenvolvedores",
+"dl.btn":"Baixar {0}",
+"inst.title":"Instalação","inst.lead":"Em hardware real via pendrive, ou numa VM para experimentar.",
+"s1.t":"Baixar a imagem","s1.d":"Escolha acima RAW, VividOS ou ENDOR e depois o formato: .iso ou .img.",
+"s2.t":"Gravar no USB – ou iniciar no QEMU","s2.c1":"# Pendrive (ajuste o sdX!)","s2.c2":"# ou virtualmente",
+"s3.t":"Iniciar","s3.d":"Selecione VividOS no menu do GRUB. A sessão live inicia sem login.",
+"foot.by":"— um projeto open source de Merdo · código escrito em grande parte pelo Claude Opus 5.5","foot.top":"Voltar ao topo",
+"m.lead":"Escolha o formato da imagem.","m.iso":"Para máquinas virtuais (QEMU, VirtualBox) e CD/DVD.","m.img":"Imagem de disco bruta para gravar diretamente no USB (dd, Etcher).",
+"m.dl":"Baixar","m.na":"Ainda não disponível","m.close":"Fechar","m.foot":"O VividOS é escrito em grande parte pelo Claude Opus 5.5 e revisado pelo desenvolvedor."
+}
+};
+
+/* ===================================================================== */
+(function () {
+  const STORE = "vividos-lang";
+  const sel = document.getElementById("lang");
+  const dlg = document.getElementById("dl");
+  let lang = "de", current = null;
+
+  const t = (k) => (I18N[lang] && I18N[lang][k]) ?? I18N.en[k] ?? I18N.de[k] ?? k;
+  const fmt = (s, v) => s.replace("{0}", v);
+
+  function pickLang() {
+    const q = new URLSearchParams(location.search).get("lang");
+    if (q && I18N[q]) return q;
+    try { const s = localStorage.getItem(STORE); if (s && I18N[s]) return s; } catch (e) {}
+    for (const l of navigator.languages || [navigator.language || "en"]) {
+      const c = String(l).slice(0, 2).toLowerCase();
+      if (I18N[c]) return c;
+    }
+    return "en";
+  }
+
+  function apply(l) {
+    lang = I18N[l] ? l : "en";
+    document.documentElement.lang = lang;
+    document.title = t("title");
+    document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll("[data-edition]").forEach(b => {
+      b.querySelector(".lbl").textContent = fmt(t("dl.btn"), DOWNLOADS[b.dataset.edition].name);
+    });
+    document.getElementById("m-close").setAttribute("aria-label", t("m.close"));
+    sel.value = lang;
+    try { localStorage.setItem(STORE, lang); } catch (e) {}
+    if (dlg.open && current) fill(current);
+  }
+
+  function fill(key) {
+    const d = DOWNLOADS[key];
+    document.getElementById("m-title").textContent = fmt(t("dl.btn"), d.name);
+    document.getElementById("m-tag").textContent = d.tagKey ? t(d.tagKey) : d.tag;
+    dlg.querySelectorAll(".file").forEach(row => {
+      const f = d[row.dataset.fmt];
+      const a = row.querySelector("a");
+      row.querySelector(".fname").textContent = f.file;
+      if (f.url && f.url !== "#") {
+        a.href = f.url;
+        a.setAttribute("download", f.file);
+        a.removeAttribute("aria-disabled");
+        a.textContent = t("m.dl");
+      } else {
+        a.removeAttribute("href");
+        a.removeAttribute("download");
+        a.setAttribute("aria-disabled", "true");
+        a.textContent = t("m.na");
+      }
+    });
+  }
+
+  function open(key) {
+    current = key;
+    fill(key);
+    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+  }
+
+  document.querySelectorAll("[data-edition]").forEach(b => b.addEventListener("click", () => open(b.dataset.edition)));
+  document.getElementById("m-close").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("click", e => { const a = e.target.closest("a[aria-disabled='true']"); if (a) e.preventDefault(); });
+
+  document.querySelectorAll("[data-link='github']").forEach(a => { a.href = GITHUB; });
+  sel.addEventListener("change", () => apply(sel.value));
+  apply(pickLang());
+})();
+</script>
+</body>
+</html>
